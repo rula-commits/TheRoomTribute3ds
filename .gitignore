@@ -1,0 +1,15 @@
+# original game files and anything built from them: never commit
+*.swf
+*.ogg
+*.mp3
+*.t3x
+*.cia
+/The Room/
+/game/
+theroom_builder_temp/
+# bundled programs: they are in the release download
+/tools/
+*.3dsx
+*.zip
+__pycache__/
+*.pyc
