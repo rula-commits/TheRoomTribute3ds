@@ -72,4 +72,19 @@ do
   end)
 end
 
+-- The battle menu clip can stay hidden from an earlier fight, and no fight opens it at its start.
+do
+  local as2 = require("as2")
+  local G, NIL = as2.G, as2.NIL
+  local orig = G.f_SetupRPG
+  G.f_SetupRPG = as2.fn(function(...)
+    orig(...)
+    if as2.ge(G.cp_theroom, 100) then
+      G.f_RPGJohnnyTurn()   -- Johnny always starts these fights
+    else
+      as2.m((G.rpg or NIL).battlemenu, "gotoAndStop", 1)
+    end
+  end)
+end
+
 return M

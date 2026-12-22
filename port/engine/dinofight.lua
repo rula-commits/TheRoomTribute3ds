@@ -247,8 +247,6 @@ do
     rpg.mhealth_max = M.DINO_HEALTH
     rpg.jhealth = rpg.jhealth_max
     rpg.mhealth = rpg.mhealth_max
-    -- Open Johnny's menu ourselves: after a lost fight it can still be hidden.
-    G.f_RPGJohnnyTurn()
   end)
 end
 
