@@ -45,10 +45,10 @@ The builder checks all 332 files before it says "Done". Keep the folder it makes
 | Circle Pad | Walk faster |
 | A | Interact with what Johnny is facing; confirm; dodge in fights |
 | B | Skip the intro or a conversation; back |
-| X | Switch to the buttons on the top screen |
+| X | Select your held items on the top screen; move through a conversation menu |
 | Y | Map |
 | L / R | Jump to the previous or next hotspot |
-| Start | Pause: save, load, medals, debug info |
+| Start | Pause: save, load, medals, music on/off, debug info |
 | Select | Hints |
 
 ## Added in this port
@@ -60,7 +60,7 @@ The builder checks all 332 files before it says "Done". Keep the folder it makes
 
 ## Status
 
-The port has been played on a real console through much of the story. The latest combat changes (v24) and the builder's own output have not been confirmed on a console yet.
+The port has been played on a real console through much of the story. The latest changes (v24 and v25) and the builder's own output have not been confirmed on a console yet.
 
 ## Source and credits
 

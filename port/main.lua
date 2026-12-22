@@ -1110,7 +1110,7 @@ local function drawPauseMenu(eye, v)
     if m.enabled then love.graphics.setColor(1, 0.85, 0.35) else love.graphics.setColor(0.45, 0.47, 0.55) end
     tprint((m.enabled and "* " or "- ") .. m.text, x, y)
   end
-  local step = #v.rows > 9 and 16 or #v.rows > 8 and 18 or 20
+  local step = #v.rows > 10 and 15 or #v.rows > 9 and 16 or #v.rows > 8 and 18 or 20
   for i, row in ipairs(v.rows) do
     local y = 32 + (i - 1) * step
     if row.selected then
@@ -1542,7 +1542,7 @@ local function drawTop(eye)
     end
     love.graphics.setColor(0.55, 0.6, 0.7)
     if pausemenu.debug and not st.text then                  -- pause menu switch; never over dialogue
-      love.graphics.printf("v24 lua " .. math.floor(collectgarbage("count")) .. "K" .. snd ..
+      love.graphics.printf("v25 lua " .. math.floor(collectgarbage("count")) .. "K" .. snd ..
         "  pg " .. tostring(rs.pages or "?") .. tex, 0, 208, 396, "right")
       if ok and sb.musicStatus then
         local song = rawget(G, "song")

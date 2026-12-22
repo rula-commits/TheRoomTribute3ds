@@ -11,12 +11,16 @@ local M = { isOpen = false, sel = 1, confirm = nil, msg = nil, msgTime = 0, debu
 
 local MSG_FRAMES = 150
 
+local function game() return require("as2").G end
+local function musicOff() return require("as2").t(game().musicoff) end
+
 -- rows: Save 1..3, Load 1..3, Resume, Quit
 local rows = {}
 for i = 1, SG.SLOTS do rows[#rows + 1] = { kind = "save", slot = i } end
 for i = 1, SG.SLOTS do rows[#rows + 1] = { kind = "load", slot = i } end
 rows[#rows + 1] = { kind = "resume" }
 rows[#rows + 1] = { kind = "medals" }
+rows[#rows + 1] = { kind = "music" }
 rows[#rows + 1] = { kind = "debug" }
 rows[#rows + 1] = { kind = "quit" }
 
@@ -113,6 +117,8 @@ function M.press()
     M.debug = not M.debug
   elseif row.kind == "medals" then
     M.page = "medals"
+  elseif row.kind == "music" then
+    if musicOff() then game().f_MusicOn() else game().f_MusicOff() end
   elseif row.kind == "resume" then
     M.close()
   elseif row.kind == "quit" then
@@ -167,6 +173,8 @@ function M.view()
       text, enabled = "Load " .. row.slot .. ":  " .. summary(infos[row.slot]), infos[row.slot] ~= nil
     elseif row.kind == "medals" then
       text, enabled = "Medals  " .. medals.count() .. "/" .. #medals.NAMES, true
+    elseif row.kind == "music" then
+      text, enabled = "Music: " .. (musicOff() and "off" or "on"), true
     elseif row.kind == "debug" then
       text, enabled = "Debug info: " .. (M.debug and "on" or "off"), true
     elseif row.kind == "resume" then

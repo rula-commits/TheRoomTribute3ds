@@ -72,7 +72,8 @@ function ui.choices()
   local list = {}
   for _, b in ipairs(P.buttons) do
     if not rawget(b, "__removed") and rawget(b, "__button") ~= ui.CLICK_CATCHER and P.visible(b)
-       and uiRoot(b) and uiRoot(b) ~= "cursor" and clickable(b) and slotFilled(uiRoot(b)) then
+       and uiRoot(b) and uiRoot(b) ~= "cursor" and uiRoot(b) ~= "hudmusic"   -- music is in the Start menu
+       and clickable(b) and slotFilled(uiRoot(b)) then
       local x, y = P.toStage(b, 0, 0)
       list[#list + 1] = { button = b, root = uiRoot(b), x = x, y = y }
     end
@@ -130,16 +131,14 @@ function ui.move(dir)
   P.fire(ui.focus, "rollOver")
 end
 
--- X: start on the first held item (else the next HUD button, as before)
+-- X: start on the first held item; holding nothing, it does nothing (a dialogue menu still moves)
 function ui.focusFirst()
-  if #menuChoices() == 0 then
-    for _, c in ipairs(ui.choices()) do
-      if c.root == "i0" then
-        ui.focus = c.button; P.fire(ui.focus, "rollOver"); return
-      end
+  if #menuChoices() > 0 then ui.move(1); return end
+  for _, c in ipairs(ui.choices()) do
+    if c.root == "i0" then
+      ui.focus = c.button; P.fire(ui.focus, "rollOver"); return
     end
   end
-  ui.move(1)
 end
 
 local function press(b)

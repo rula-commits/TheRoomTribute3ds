@@ -169,6 +169,7 @@ end)
 
 G.f_DinoWin = as2.fn(function()
   G.claudettefight = 2
+  M.returning = true   -- the roof must not replay the burglar scene
   setPage(false)
   G.f_FadeSong(M.partySong or (G.song1 or NIL).m_theme)
   -- back to the party: cp_theroom is still 101, so the roof sets the party up again
@@ -184,6 +185,54 @@ G.f_RoofClaudette = as2.fn(function()
   for _, l in ipairs(M.LINES) do G.chat(l[1], l[2]) end
   G.textComplete = G.f_DinoFightStart
 end)
+
+-- Back from a won fight: the roof runs f_RoofParty0 again, which would fade out the music and
+-- replay the burglar scene. That one time, only place the party. The lines below are the setup
+-- part of f_RoofParty0 (story/roof.lua, generated); keep them in step with it.
+local function partyWithoutScene()
+  G.f_SetXY(G.p1, ((G.game or NIL).p_johnny or NIL)._x, ((G.game or NIL).p_johnny or NIL)._y)
+  G.f_LookDown(G.p1)
+  G.denny = (G.game or NIL).p3;
+  (G.denny or NIL).num = 27
+  G.f_SetXY(G.denny, ((G.game or NIL).p_denny or NIL)._x, ((G.game or NIL).p_denny or NIL)._y)
+  G.f_LookRight(G.denny);
+  (G.denny or NIL).f_Click = G.f_RoofDenny
+  as2.m((G.denny or NIL).clicker, "gotoAndStop", "on")
+  G.claudette = (G.game or NIL).p5;
+  (G.claudette or NIL).num = 42
+  G.f_SetXY(G.claudette, ((G.game or NIL).p_claudette or NIL)._x, ((G.game or NIL).p_claudette or NIL)._y)
+  G.f_LookLeft(G.claudette);
+  (G.claudette or NIL).f_Click = G.f_RoofClaudette
+  as2.m((G.claudette or NIL).clicker, "gotoAndStop", "on")
+  G.boss = (G.game or NIL).p7;
+  (G.boss or NIL).num = 100
+  G.f_SetXY(G.boss, ((G.game or NIL).p_boss or NIL)._x, ((G.game or NIL).p_boss or NIL)._y);
+  (G.boss or NIL).f_Click = G.f_RoofBoss
+  as2.m((G.boss or NIL).clicker, "gotoAndStop", "on")
+  G.michelle = (G.game or NIL).f1;
+  (G.michelle or NIL).num = 62
+  G.f_SetXY(G.michelle, ((G.game or NIL).p_michelle or NIL)._x, ((G.game or NIL).p_michelle or NIL)._y);
+  (G.michelle or NIL).f_Click = G.f_RoofMichelle
+  as2.m((G.michelle or NIL).clicker, "gotoAndStop", "on")
+  G.mike = (G.game or NIL).f2;
+  (G.mike or NIL).num = 66
+  G.f_SetXY(G.mike, ((G.game or NIL).p_mike or NIL)._x, ((G.game or NIL).p_mike or NIL)._y);
+  (G.mike or NIL).f_Click = G.f_RoofMike
+  as2.m((G.mike or NIL).clicker, "gotoAndStop", "on")
+  G.game_default_y = (G.game or NIL)._y
+end
+
+do
+  local orig = G.f_RoofParty0
+  G.f_RoofParty0 = as2.fn(function(...)
+    if M.returning then
+      M.returning = false
+      partyWithoutScene()
+    else
+      orig(...)
+    end
+  end)
+end
 
 -- Battle setup: the >= 100 branch sets up the Mark fight; swap Mark for the dinosaur.
 do
