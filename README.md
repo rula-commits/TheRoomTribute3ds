@@ -34,6 +34,7 @@ The builder checks all 332 files before it says "Done". Keep the folder it makes
 | `Build.bat` asks you to extract the zip | Extract the whole zip, then run `Build.bat` from the extracted folder. |
 | "This is not the SWF the port was made from" | Use `theroom31.swf` with the size and SHA-256 listed above. |
 | "The output folder is not empty" | Move or delete the old `The Room\game` folder, or choose another output folder. |
+| The game shows an error or crashes | Look for `errorlog.txt` in the root of the SD card and attach it to a [bug report](https://github.com/rula-commits/TheRoomTribute3ds/issues/new?template=bug.yml). |
 | "files are not as expected", or a step fails | Extract a fresh copy of the zip and build again. If it still fails, [report it](https://github.com/rula-commits/TheRoomTribute3DS/issues/new?template=bug.yml) with the error text. Remove personal paths first. |
 
 ## Controls

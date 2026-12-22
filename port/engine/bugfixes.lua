@@ -57,4 +57,19 @@ function SGm.load(slot)
   return ok, msg
 end
 
+-- Placing Johnny also places his followers. Where a screen has no follower clip and no Johnny clip
+-- (the battle screen), both are "nothing", which compare as equal, so f_SetXY called itself until
+-- the stack overflowed. Flash stopped such a loop silently. Never place a clip inside its own call.
+do
+  local G = require("as2").G
+  local orig, busy, NONE = G.f_SetXY, {}, {}
+  G.f_SetXY = require("as2").fn(function(zone, x, y)
+    local key = zone == nil and NONE or zone
+    if busy[key] then return end
+    busy[key] = true
+    orig(zone, x, y)
+    busy[key] = nil
+  end)
+end
+
 return M

@@ -36,6 +36,21 @@ local SCALE = 0.5            -- Flash stage 640x480 -> 320x240 bottom screen
 local BX, BY = 40, 240       -- desktop: where the bottom screen is drawn
 local font
 local mapFont                   -- small font for the map boxes
+
+-- The player's error screen loads a new 3 MB font, which can crash the console and hide the error.
+-- Write the error to the SD card first, then show the screen with the font already in memory.
+do
+  local stock = love.errorhandler or love.errhand
+  function love.errorhandler(msg)
+    local report = debug.traceback(tostring(msg), 2) .. string.format("\nlua %dK\n", math.floor(collectgarbage("count")))
+    for _, path in ipairs({ "sdmc:/errorlog.txt", "errorlog.txt" }) do
+      local f = io.open(path, "w")
+      if f then f:write(report); f:close(); break end
+    end
+    if font then love.graphics.newFont = function() return font end end
+    if stock then return stock(msg) end
+  end
+end
 local START = "intro"
 local dumpPath = nil
 local dumpFramesLeft = 0
@@ -1542,7 +1557,7 @@ local function drawTop(eye)
     end
     love.graphics.setColor(0.55, 0.6, 0.7)
     if pausemenu.debug and not st.text then                  -- pause menu switch; never over dialogue
-      love.graphics.printf("v26 lua " .. math.floor(collectgarbage("count")) .. "K" .. snd ..
+      love.graphics.printf("v30 lua " .. math.floor(collectgarbage("count")) .. "K" .. snd ..
         "  pg " .. tostring(rs.pages or "?") .. tex, 0, 208, 396, "right")
       if ok and sb.musicStatus then
         local song = rawget(G, "song")
@@ -1637,9 +1652,19 @@ function love.mousereleased(x, y, button)
   if button ~= 1 or not down then return end
   down = false; P.pointerUp((x - BX) / SCALE, (y - BY) / SCALE)
 end
-function love.touchpressed(_, x, y) if inputBlocked() or pausemenu.isOpen or loadmenu.isOpen or map.isOpen then return end vcursor.active = false; local c = package.loaded["engine.combat"]; if c then c.press() end; P.pointerDown(x / SCALE, y / SCALE) end
+-- Title screen, save list open: tapping Continue again loads the highlighted save.
+local function onContinue(x, y)
+  local sx, sy = x / SCALE, y / SCALE
+  for _, h in ipairs(visibleHotspots()) do
+    if tonumber(rawget(h.b, "__button")) == 332 then
+      return sx >= h.x and sx <= h.x + h.w and sy >= h.y and sy <= h.y + h.h
+    end
+  end
+  return false
+end
+function love.touchpressed(_, x, y) if loadmenu and loadmenu.isOpen then loadmenu.tap = not inputBlocked() and onContinue(x, y); return end if inputBlocked() or pausemenu.isOpen or loadmenu.isOpen or map.isOpen then return end vcursor.active = false; local c = package.loaded["engine.combat"]; if c then c.press() end; P.pointerDown(x / SCALE, y / SCALE) end
 function love.touchmoved(_, x, y) if inputBlocked() or pausemenu.isOpen or loadmenu.isOpen or map.isOpen then return end P.pointerMove(x / SCALE, y / SCALE) end
-function love.touchreleased(_, x, y) if not loader.done then return end P.pointerUp(x / SCALE, y / SCALE) end
+function love.touchreleased(_, x, y) if not loader.done then return end if loadmenu.isOpen and loadmenu.tap then loadmenu.tap = false; loadmenu.press(); return end P.pointerUp(x / SCALE, y / SCALE) end
 
 -- Football throw: while the meter is moving, A stops it (the same button a tap would press)
 local function throwWithA()

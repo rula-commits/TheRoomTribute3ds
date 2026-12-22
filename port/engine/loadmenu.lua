@@ -64,7 +64,7 @@ function M.open(loadAutosave)
   end
 end
 
-function M.close() M.isOpen = false end
+function M.close() M.isOpen, M.tap = false, false end
 
 function M.move(dir)
   M.sel = M.sel + (dir > 0 and 1 or -1)
@@ -112,7 +112,7 @@ function M.view()
     end
     out.rows[i] = { text = text, enabled = enabled, selected = (i == M.sel) }
   end
-  out.footer = "D-pad: move    A: load    B: back"
+  out.footer = "D-pad: move   A / Continue: load   B: back"
   return out
 end
 
