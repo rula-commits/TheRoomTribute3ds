@@ -1542,7 +1542,7 @@ local function drawTop(eye)
     end
     love.graphics.setColor(0.55, 0.6, 0.7)
     if pausemenu.debug and not st.text then                  -- pause menu switch; never over dialogue
-      love.graphics.printf("v25 lua " .. math.floor(collectgarbage("count")) .. "K" .. snd ..
+      love.graphics.printf("v26 lua " .. math.floor(collectgarbage("count")) .. "K" .. snd ..
         "  pg " .. tostring(rs.pages or "?") .. tex, 0, 208, 396, "right")
       if ok and sb.musicStatus then
         local song = rawget(G, "song")

@@ -4,7 +4,7 @@
 
 An unofficial port of the 2010 Flash game **The Room Tribute** to the Nintendo 3DS and 2DS, by **rula-commits**. Explore with the stylus or the buttons, with save slots, a map, hints, reworked fights and a new dinosaur fight.
 
-**[Download the builder for Windows x64](https://github.com/rula-commits/TheRoomTribute3DS/releases/download/v1.0.0/TheRoom3DS-Builder.zip)**
+**[Download the builder for Windows x64](https://github.com/rula-commits/TheRoomTribute3DS/releases/latest/download/TheRoom3DS-Builder.zip)**
 
 The builder turns your own copy of the original SWF into a game folder that runs on the console with LÖVE Potion. It works offline. The original game is not included.
 

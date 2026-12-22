@@ -12,3 +12,4 @@ roof_4
 rpg_4
 secretroom_4
 theroom_4
+dinofight_3
