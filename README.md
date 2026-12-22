@@ -60,7 +60,7 @@ The builder checks all 332 files before it says "Done". Keep the folder it makes
 
 ## Status
 
-The port has been played on a real console through much of the story. The latest changes (v24 and v25) and the builder's own output have not been confirmed on a console yet.
+The port has been played on a real console through much of the story, and the builder's output has been tested on a console.
 
 ## Source and credits
 
